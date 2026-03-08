@@ -13,6 +13,54 @@ df = pd.read_csv("restaurants.csv", encoding="utf-8-sig")
 # 결측치 처리
 df = df.fillna("")
 
+# 오늘의메뉴 랜덤 추천
+import random
+
+st.markdown(
+    """
+    <style>
+    div.stButton > button {
+        background-color: #ef4444;
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+        padding: 14px 28px;
+        border-radius: 12px;
+        border: none;
+    }
+    div.stButton > button:hover {
+        background-color: #dc2626;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+if st.button("🍀 오늘의 점심 랜덤 추천"):
+    if not df.empty:
+        pick = df.sample(1).iloc[0]
+
+        st.markdown("## 🙆🏻‍♀️🙆🏻‍♂️ 오늘의 점심 추천")
+
+        col1, col2 = st.columns([1,2])
+
+        with col1:
+            image_path = str(pick["이미지"]).strip()
+            if image_path and Path(image_path).exists():
+                st.image(image_path, use_container_width=True)
+
+        with col2:
+            st.markdown(f"### {pick['식당명']}")
+            st.write(f"**분류** : {pick['분류']}")
+            st.write(f"**대표메뉴** : {pick['대표메뉴']}")
+            st.write(f"**주소** : {pick['주소']}")
+
+            link = str(pick["네이버지도링크"]).strip()
+            if link:
+                st.link_button("네이버 지도 보기", link)
+
+        st.markdown("---")
+
 # 사이드바 필터
 st.sidebar.header("조건 선택")
 
